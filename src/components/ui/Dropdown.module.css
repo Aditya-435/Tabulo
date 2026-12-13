@@ -1,0 +1,27 @@
+.root { position: relative; }
+.panel {
+  position: absolute; top: calc(100% + 8px); z-index: var(--z-dropdown);
+  max-width: calc(100vw - 24px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hard), var(--shadow-md);
+  padding: 6px;
+  animation: dropIn var(--dur-base) var(--ease-out) both;
+  transform-origin: top right;
+}
+.end { right: 0; }
+.start { left: 0; transform-origin: top left; }
+.item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 10px 12px;
+  background: none; border: 0; border-radius: var(--radius-sm);
+  font-size: var(--fs-sm); text-align: left; color: var(--color-text);
+}
+.item:hover, .item:focus-visible { background: var(--color-surface-2); }
+.item:focus-visible { outline-offset: -2px; }
+.itemIcon { display: inline-flex; color: var(--color-text-muted); }
+.itemIcon svg { width: 16px; height: 16px; }
+.danger { color: var(--color-danger); }
+.danger .itemIcon { color: var(--color-danger); }
+@keyframes dropIn { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }

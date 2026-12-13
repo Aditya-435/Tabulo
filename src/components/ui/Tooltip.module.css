@@ -1,0 +1,18 @@
+.wrap { position: relative; display: inline-flex; }
+.tip {
+  position: absolute; z-index: var(--z-dropdown);
+  padding: 6px 10px;
+  background: var(--color-text); color: var(--color-bg);
+  font-size: var(--fs-xs); font-weight: var(--fw-medium); line-height: 1.3; white-space: nowrap;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility var(--dur-fast);
+}
+.open { opacity: 1; visibility: visible; }
+.top { bottom: calc(100% + 8px); left: 50%; transform: translate(-50%, 4px); }
+.top.open { transform: translate(-50%, 0); }
+.right { left: calc(100% + 10px); top: 50%; transform: translate(-4px, -50%); }
+.right.open { transform: translate(0, -50%); }
+.bottom { top: calc(100% + 8px); left: 50%; transform: translate(-50%, -4px); }
+.bottom.open { transform: translate(-50%, 0); }

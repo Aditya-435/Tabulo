@@ -1,0 +1,20 @@
+.card {
+  position: relative;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.card:hover { border-color: var(--color-ink); box-shadow: var(--shadow-hard-sm); transform: translate(-1px, -1px); }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.label { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 400; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-text-muted); }
+.index { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-subtle); }
+.value { font-family: var(--font-display); font-size: clamp(2rem, 2.4vw + 1rem, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; margin: var(--space-2) 0 var(--space-1); font-variant-numeric: tabular-nums; }
+.trend { display: flex; align-items: center; gap: var(--space-1); font-size: var(--fs-sm); }
+.delta { display: inline-flex; align-items: center; gap: 2px; padding: 2px 8px 2px 4px; border-radius: var(--radius-pill); font-weight: var(--fw-semibold); font-size: var(--fs-xs); }
+.delta svg { width: 14px; height: 14px; }
+.good { background: var(--color-success-soft); color: var(--color-success); }
+.bad { background: var(--color-danger-soft); color: var(--color-danger); }
+.period { color: var(--color-text-muted); font-size: var(--fs-xs); }
+@media (max-width: 560px) { .card { padding: var(--space-2); } }

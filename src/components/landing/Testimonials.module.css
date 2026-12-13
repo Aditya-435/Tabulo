@@ -1,0 +1,27 @@
+.section { padding: var(--space-12) 0; }
+.layout { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-3); }
+.lead {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5);
+  padding: var(--space-5);
+  background: var(--color-accent); color: #16130f;
+  border: 1px solid #16130f;
+  box-shadow: var(--shadow-hard);
+}
+.mark { position: absolute; top: -12px; right: var(--space-4); font-family: var(--font-display); font-size: 180px; line-height: 1; opacity: 0.25; }
+.leadQuote { font-family: var(--font-display); font-size: clamp(1.75rem, 2.6vw + 0.5rem, 2.5rem); line-height: 1.15; letter-spacing: -0.01em; }
+.lead .person span span { color: #3d3830; }
+.side { display: grid; gap: var(--space-3); }
+.card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.card:hover { border-color: var(--color-ink); transform: translateY(-2px); }
+.quote { font-size: var(--fs-md); line-height: 1.5; }
+.person { display: flex; align-items: center; gap: 12px; font-size: var(--fs-sm); }
+.person > span { display: flex; flex-direction: column; }
+.person span span { color: var(--color-text-muted); }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .section { padding: var(--space-8) 0; } .lead { padding: var(--space-3); } .card { padding: var(--space-3); } }

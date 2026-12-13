@@ -1,0 +1,30 @@
+.footer { padding: var(--space-10) 0 var(--space-4); border-top: 1px solid var(--color-ink); background: var(--color-surface); overflow: hidden; }
+.top { display: grid; grid-template-columns: 3fr 5fr 4fr; gap: var(--space-6); }
+.brand { display: flex; flex-direction: column; gap: var(--space-2); }
+.tagline { color: var(--color-text-muted); font-size: var(--fs-sm); max-width: 30ch; }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.colTitle { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 400; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-text-subtle); margin-bottom: var(--space-2); }
+.cols ul { display: grid; gap: var(--space-1); }
+.link { font-size: var(--fs-sm); color: var(--color-text-muted); border-radius: 2px; transition: color var(--dur-fast) var(--ease-out); }
+.link:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
+.newsletter { display: flex; flex-direction: column; gap: var(--space-1); }
+.nlTitle { font-family: var(--font-display); font-size: var(--fs-2xl); }
+.nlText { font-size: var(--fs-sm); color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.nlRow { display: flex; gap: var(--space-1); align-items: flex-start; }
+.nlInput { flex: 1; }
+.nlRow > button { height: 44px; }
+.wordmark {
+  margin: var(--space-8) 0 var(--space-3);
+  font-family: var(--font-display); font-size: clamp(5rem, 22vw, 20rem); line-height: 0.8; letter-spacing: -0.04em;
+  color: var(--color-surface-3);
+  user-select: none; white-space: nowrap;
+}
+.bottom { display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; padding-top: var(--space-3); border-top: 1px solid var(--color-border); font-size: var(--fs-xs); color: var(--color-text-muted); }
+.legal { display: flex; gap: var(--space-3); }
+.legal .link { font-size: var(--fs-xs); }
+@media (max-width: 1024px) { .top { grid-template-columns: 1fr 1fr; } .cols { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 640px) {
+  .top { grid-template-columns: 1fr; }
+  .cols { grid-row: auto; grid-template-columns: 1fr 1fr; }
+  .nlRow { flex-direction: column; align-items: stretch; }
+}

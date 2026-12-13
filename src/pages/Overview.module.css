@@ -1,0 +1,8 @@
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); margin-bottom: var(--space-3); }
+.charts { display: grid; grid-template-columns: 3fr 2fr; gap: var(--space-2); margin-bottom: var(--space-3); }
+.chartCard { position: relative; }
+.chartCard header { padding-right: 120px; }
+.activityCard { margin-bottom: var(--space-3); }
+@media (max-width: 1200px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1100px) { .charts { grid-template-columns: 1fr; } }
+@media (max-width: 400px) { .kpis { grid-template-columns: 1fr; } }

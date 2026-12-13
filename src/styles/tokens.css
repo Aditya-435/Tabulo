@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Tabulo design tokens
+   Every colour, size, radius, shadow and duration in the app comes from here.
+   Contrast ratios noted are against --color-bg of the same theme (WCAG 2.1).
+   ========================================================================== */
+
+:root {
+  /* ---- Typography ---- */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Type scale — major third (1.25), rounded to whole pixels */
+  --fs-xs: 0.75rem;    /* 12 */
+  --fs-sm: 0.875rem;   /* 14 */
+  --fs-base: 1rem;     /* 16 */
+  --fs-md: 1.125rem;   /* 18 */
+  --fs-lg: 1.25rem;    /* 20 */
+  --fs-xl: 1.5rem;     /* 24 */
+  --fs-2xl: 2rem;      /* 32 */
+  --fs-3xl: 2.5rem;    /* 40 */
+  --fs-4xl: clamp(2.5rem, 5vw + 1rem, 3.5rem);   /* 40 → 56 */
+  --fs-5xl: clamp(3rem, 7vw + 1rem, 5.5rem);     /* 48 → 88 */
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.25;
+  --lh-body: 1.55;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.08em;
+
+  /* ---- Spacing — 8px system (half-step 4px for optical tweaks only) ---- */
+  --space-0-5: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --space-16: 128px;
+
+  /* ---- Radius ---- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --container-pad: clamp(16px, 4vw, 40px);
+  --nav-h: 64px;
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 72px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+
+  /* ---- Z-index ---- */
+  --z-nav: 50;
+  --z-drawer: 70;
+  --z-dropdown: 80;
+  --z-modal: 100;
+  --z-toast: 120;
+}
+
+/* ---- Light theme (default) ---- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #f5f2ec;            /* warm paper */
+  --color-surface: #fbfaf7;       /* cards, inputs */
+  --color-surface-2: #eeeae2;     /* sunken / hover */
+  --color-surface-3: #e4dfd4;
+
+  --color-text: #16130f;          /* 17.3 : 1 */
+  --color-text-muted: #5b554c;    /*  6.7 : 1 */
+  --color-text-subtle: #6b645a;   /*  5.3 : 1 */
+  --color-text-inverse: #f5f2ec;
+
+  --color-border: #ddd7cc;
+  --color-border-strong: #c4bcae;
+  --color-ink: #16130f;           /* rules, hard shadows */
+
+  --color-accent: #ff7aa8;        /* pink fill — always paired with ink text (8.4 : 1) */
+  --color-accent-hover: #ff5f96;
+  --color-accent-soft: #ffe1ec;
+  --color-accent-text: #b0124f;   /* pink as text on paper — 6.4 : 1 */
+
+  --color-lime: #d7e36a;          /* secondary highlight fill, ink text only */
+
+  --color-success: #1f7a3d;
+  --color-success-soft: #dcefdf;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #f8ead0;
+  --color-danger: #b42318;
+  --color-danger-soft: #fbe2df;
+  --color-info: #2a5bb8;
+  --color-info-soft: #e0e9fa;
+  --color-neutral-soft: #e9e5dd;
+
+  --color-focus: #2a5bb8;
+  --color-overlay: rgb(22 19 15 / 0.45);
+
+  --chart-line: #d6336c;
+  --chart-fill: rgb(214 51 108 / 0.12);
+  --chart-bar: #16130f;
+  --chart-grid: #e2ddd2;
+  --chart-axis: #6b645a;
+
+  --shadow-xs: 0 1px 0 rgb(22 19 15 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(22 19 15 / 0.06), 0 1px 1px rgb(22 19 15 / 0.04);
+  --shadow-md: 0 8px 24px -8px rgb(22 19 15 / 0.14), 0 2px 4px rgb(22 19 15 / 0.05);
+  --shadow-lg: 0 24px 48px -16px rgb(22 19 15 / 0.24), 0 4px 8px rgb(22 19 15 / 0.06);
+  --shadow-hard: 4px 4px 0 var(--color-ink);
+  --shadow-hard-sm: 2px 2px 0 var(--color-ink);
+
+  --grid-line: rgb(22 19 15 / 0.06);
+}
+
+/* ---- Dark theme — selected values, not an inversion ---- */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #131210;
+  --color-surface: #1c1b18;
+  --color-surface-2: #26241f;
+  --color-surface-3: #312e28;
+
+  --color-text: #f2eee6;          /* 16.4 : 1 */
+  --color-text-muted: #b8b1a5;    /*  9.1 : 1 */
+  --color-text-subtle: #9d968a;   /*  6.6 : 1 */
+  --color-text-inverse: #16130f;
+
+  --color-border: #34312b;
+  --color-border-strong: #4a463e;
+  --color-ink: #f2eee6;
+
+  --color-accent: #ff85b1;
+  --color-accent-hover: #ff9cc0;
+  --color-accent-soft: #3a1f2a;
+  --color-accent-text: #ff9cc0;   /* 9.0 : 1 */
+
+  --color-lime: #d7e36a;
+
+  --color-success: #6fd08f;
+  --color-success-soft: #18301f;
+  --color-warning: #f2c063;
+  --color-warning-soft: #33280f;
+  --color-danger: #ff8a7f;
+  --color-danger-soft: #3a1c19;
+  --color-info: #8fb4ff;
+  --color-info-soft: #1a2640;
+  --color-neutral-soft: #2a2823;
+
+  --color-focus: #8fb4ff;
+  --color-overlay: rgb(0 0 0 / 0.6);
+
+  --chart-line: #ff85b1;
+  --chart-fill: rgb(255 133 177 / 0.14);
+  --chart-bar: #e9e3d8;
+  --chart-grid: #2c2a25;
+  --chart-axis: #9d968a;
+
+  --shadow-xs: 0 1px 0 rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.6), 0 2px 4px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 24px 48px -16px rgb(0 0 0 / 0.7), 0 4px 8px rgb(0 0 0 / 0.3);
+  --shadow-hard: 4px 4px 0 #000;
+  --shadow-hard-sm: 2px 2px 0 #000;
+
+  --grid-line: rgb(242 238 230 / 0.05);
+}
+
+
+
+/* Wordle-inspired palette: paper, charcoal, correct green and present yellow. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f8f8f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f0f0;
+  --color-surface-3: #e4e5e6;
+  --color-text: #202124;
+  --color-text-muted: #5f6368;
+  --color-text-subtle: #70757a;
+  --color-text-inverse: #ffffff;
+  --color-border: #d3d6da;
+  --color-border-strong: #aeb3b8;
+  --color-ink: #202124;
+  --color-accent: #6aaa64;
+  --color-accent-hover: #5b9955;
+  --color-accent-soft: #e5f0e3;
+  --color-accent-text: #356b31;
+  --color-lime: #c9b458;
+  --color-success: #538d4e;
+  --color-success-soft: #e5f0e3;
+  --color-warning: #8f7b2e;
+  --color-warning-soft: #f4efd9;
+  --color-danger: #b45353;
+  --color-danger-soft: #f6e7e7;
+  --color-info: #496b91;
+  --color-info-soft: #e8eef5;
+  --color-neutral-soft: #eceeef;
+  --color-focus: #538d4e;
+  --color-overlay: rgb(32 33 36 / 0.48);
+  --chart-line: #6aaa64;
+  --chart-fill: rgb(106 170 100 / 0.14);
+  --chart-bar: #c9b458;
+  --chart-grid: #e3e5e7;
+  --chart-axis: #70757a;
+  --shadow-xs: 0 1px 0 rgb(32 33 36 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(32 33 36 / 0.06), 0 1px 1px rgb(32 33 36 / 0.04);
+  --shadow-md: 0 8px 24px -8px rgb(32 33 36 / 0.13), 0 2px 4px rgb(32 33 36 / 0.05);
+  --shadow-lg: 0 24px 48px -16px rgb(32 33 36 / 0.22), 0 4px 8px rgb(32 33 36 / 0.06);
+  --shadow-hard: 3px 3px 0 #202124;
+  --shadow-hard-sm: 2px 2px 0 #202124;
+  --grid-line: rgb(32 33 36 / 0.055);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #121213;
+  --color-surface: #1a1a1b;
+  --color-surface-2: #242426;
+  --color-surface-3: #343436;
+  --color-text: #f8f8f8;
+  --color-text-muted: #c5c6c8;
+  --color-text-subtle: #a4a6a8;
+  --color-text-inverse: #121213;
+  --color-border: #3a3a3c;
+  --color-border-strong: #56585a;
+  --color-ink: #f8f8f8;
+  --color-accent: #6aaa64;
+  --color-accent-hover: #7fbd78;
+  --color-accent-soft: #203321;
+  --color-accent-text: #9bd394;
+  --color-lime: #c9b458;
+  --color-success: #6aaa64;
+  --color-success-soft: #203321;
+  --color-warning: #c9b458;
+  --color-warning-soft: #39331e;
+  --color-danger: #d47777;
+  --color-danger-soft: #3b2424;
+  --color-info: #8daac8;
+  --color-info-soft: #202c39;
+  --color-neutral-soft: #2b2b2d;
+  --color-focus: #9bd394;
+  --color-overlay: rgb(0 0 0 / 0.68);
+  --chart-line: #6aaa64;
+  --chart-fill: rgb(106 170 100 / 0.18);
+  --chart-bar: #c9b458;
+  --chart-grid: #343436;
+  --chart-axis: #a4a6a8;
+  --shadow-xs: 0 1px 0 rgb(0 0 0 / 0.12);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.2);
+  --shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.55), 0 2px 4px rgb(0 0 0 / 0.2);
+  --shadow-lg: 0 24px 48px -16px rgb(0 0 0 / 0.7), 0 4px 8px rgb(0 0 0 / 0.25);
+  --shadow-hard: 3px 3px 0 #000;
+  --shadow-hard-sm: 2px 2px 0 #000;
+  --grid-line: rgb(248 248 248 / 0.045);
+}

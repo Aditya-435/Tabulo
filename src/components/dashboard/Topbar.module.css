@@ -1,0 +1,59 @@
+.bar {
+  position: sticky; top: 0; z-index: var(--z-nav);
+  display: flex; align-items: center; gap: var(--space-2);
+  height: var(--nav-h); padding: 0 var(--space-4);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+.crumb { font-size: var(--fs-sm); font-weight: var(--fw-semibold); white-space: nowrap; }
+.crumb span { color: var(--color-text-subtle); font-weight: var(--fw-regular); }
+.search { position: relative; flex: 1; max-width: 420px; margin-left: auto; }
+.searchIcon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--color-text-subtle); pointer-events: none; }
+.searchInput {
+  width: 100%; height: 40px; padding: 0 40px 0 38px;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.searchInput::placeholder { color: var(--color-text-subtle); }
+.searchInput:hover { border-color: var(--color-border-strong); }
+.searchInput:focus-visible { outline: none; border-color: var(--color-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 25%, transparent); }
+.kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 1px 6px; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-subtle); border: 1px solid var(--color-border); border-radius: 3px; }
+.actions { position: relative; display: flex; align-items: center; gap: 4px; }
+.badge {
+  position: absolute; left: 66px; top: 2px; pointer-events: none;
+  display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px;
+  background: var(--color-accent); color: #16130f; border: 1px solid #16130f; border-radius: 9px;
+  font-size: 10px; font-weight: 700;
+}
+.profile { display: grid; place-items: center; margin-left: 4px; padding: 2px; background: none; border: 0; border-radius: 50%; transition: box-shadow var(--dur-fast) var(--ease-out); }
+.profile:hover { box-shadow: 0 0 0 3px var(--color-surface-3); }
+
+.notifHead { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 10px; border-bottom: 1px solid var(--color-border); margin-bottom: 4px; }
+.notifTitle { font-family: var(--font-display); font-size: var(--fs-xl); }
+.markAll { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; background: none; border: 0; border-radius: var(--radius-sm); font-size: var(--fs-xs); font-weight: 600; color: var(--color-accent-text); }
+.markAll:hover { background: var(--color-surface-2); }
+.markAll svg { width: 14px; height: 14px; }
+.notifList { display: grid; gap: 2px; }
+.notif { display: flex; gap: 10px; width: 100%; padding: 10px; background: none; border: 0; border-radius: var(--radius-sm); text-align: left; }
+.notif:hover, .notif:focus-visible { background: var(--color-surface-2); }
+.notifDot { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; border: 1.5px solid var(--color-border-strong); }
+.unread .notifDot { background: var(--color-accent-text); border-color: var(--color-accent-text); }
+.notifText { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-sm); }
+.notifText > span { color: var(--color-text-muted); }
+.notifText time { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-subtle); }
+
+.who { padding: 10px 12px 12px; border-bottom: 1px solid var(--color-border); margin-bottom: 4px; }
+.whoName { font-weight: var(--fw-semibold); font-size: var(--fs-sm); }
+.whoMail { font-size: var(--fs-xs); color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sep { height: 1px; margin: 4px 0; background: var(--color-border); }
+
+@media (max-width: 900px) {
+  .bar { padding: 0 var(--space-2); gap: var(--space-1); }
+  .crumb { display: none; }
+  .search { margin-left: 0; }
+  .badge { left: 62px; }
+}
+@media (max-width: 480px) { .kbd { display: none; } .searchInput { padding-right: 12px; } }
+@media (max-width: 480px) { .actions > :first-child { display: none; } .badge { left: 22px; } }

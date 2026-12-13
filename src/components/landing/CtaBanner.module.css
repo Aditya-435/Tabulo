@@ -1,0 +1,26 @@
+.section { padding: 0 0 var(--space-12); }
+.banner {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-6);
+  padding: var(--space-8) var(--space-6);
+  background: #121213; color: #f8f8f8;
+  border-radius: var(--radius-md);
+}
+[data-theme='dark'] .banner { background: #1a1a1b; border: 1px solid var(--color-border-strong); }
+.gridBg {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgb(248 248 248 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(248 248 248 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.copy, .tiles { position: relative; }
+.eyebrow { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: #c9b458; margin-bottom: var(--space-2); }
+.title { font-family: var(--font-display); font-size: var(--fs-4xl); }
+.title em { color: #c5c6c8; }
+.ctas { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.ghost { color: #f8f8f8 !important; }
+.ghost:hover { background: rgb(245 242 236 / 0.1) !important; }
+.tiles { display: flex; flex-direction: column; gap: 6px; }
+/* Re-theme the tile component locally for the ink banner */
+.tiles { --color-ink: #f8f8f8; --color-text: #f8f8f8; --color-bg: #121213; --color-surface: transparent; --color-border-strong: #56585a; }
+@media (max-width: 900px) { .banner { grid-template-columns: 1fr; padding: var(--space-6) var(--space-3); } .tiles { flex-direction: row; flex-wrap: wrap; } }
+@media (max-width: 560px) { .section { padding-bottom: var(--space-8); } .ctas > * { flex: 1 1 100%; } .tiles { display: none; } }

@@ -1,0 +1,54 @@
+.root {
+  position: fixed; inset: 0; z-index: var(--z-modal);
+  display: grid; place-items: center;
+  padding: var(--space-2);
+}
+.backdrop {
+  position: absolute; inset: 0;
+  background: var(--color-overlay);
+  backdrop-filter: blur(2px);
+  animation: fadeIn var(--dur-base) var(--ease-out) both;
+}
+.panel {
+  position: relative;
+  width: 100%;
+  max-height: calc(100vh - var(--space-4));
+  display: flex; flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hard), var(--shadow-lg);
+  animation: panelIn var(--dur-slow) var(--ease-out) both;
+}
+.panel:focus { outline: none; }
+.sm { max-width: 420px; }
+.md { max-width: 560px; }
+.lg { max-width: 760px; }
+
+.closing .backdrop { animation: fadeOut 180ms var(--ease-in-out) both; }
+.closing .panel { animation: panelOut 180ms var(--ease-in-out) both; }
+
+.header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) var(--space-2);
+}
+.title { font-family: var(--font-display); font-size: var(--fs-2xl); line-height: 1.1; }
+.description { margin-top: var(--space-1); font-size: var(--fs-sm); color: var(--color-text-muted); }
+.close { margin: -4px -8px 0 0; }
+.body { padding: 0 var(--space-3) var(--space-3); overflow-y: auto; }
+.body:empty { display: none; }
+.footer {
+  display: flex; justify-content: flex-end; gap: var(--space-1); flex-wrap: wrap;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px dashed var(--color-border-strong);
+}
+@media (max-width: 480px) {
+  .root { align-items: end; padding: 0; }
+  .panel { max-height: 92vh; border-radius: var(--radius-md) var(--radius-md) 0 0; box-shadow: var(--shadow-lg); }
+  .footer > * { flex: 1; }
+}
+
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes panelIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+@keyframes panelOut { to { opacity: 0; transform: translateY(8px) scale(0.98); } }

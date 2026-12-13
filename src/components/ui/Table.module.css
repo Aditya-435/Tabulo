@@ -1,0 +1,51 @@
+.wrap { width: 100%; }
+.table { width: 100%; font-size: var(--fs-sm); }
+.table th {
+  padding: 0 var(--space-2);
+  height: 44px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-ink);
+  font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: var(--fw-medium);
+  letter-spacing: 0.06em; text-transform: uppercase; text-align: left;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.table td {
+  padding: 14px var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+.table tbody tr { transition: background-color var(--dur-fast) var(--ease-out); }
+.table tbody tr:hover { background: color-mix(in srgb, var(--color-surface-2) 60%, transparent); }
+.right { text-align: right !important; }
+.center { text-align: center !important; }
+
+.sortBtn {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 0 -6px; padding: 4px 6px;
+  background: none; border: 0; border-radius: var(--radius-sm);
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit;
+}
+.sortBtn:hover { color: var(--color-text); background: var(--color-surface-2); }
+.sortBtn svg { width: 14px; height: 14px; opacity: 0.55; }
+.sortActive { color: var(--color-text); }
+.sortActive svg { opacity: 1; color: var(--color-accent-text); }
+
+/* Small screens: rows become stacked, labelled cards */
+@media (max-width: 720px) {
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table tr {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px var(--space-2);
+  }
+  .table td { padding: 0; border: 0; text-align: left !important; min-width: 0; }
+  .table td[data-label]::before {
+    content: attr(data-label);
+    display: block; margin-bottom: 2px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--color-text-subtle);
+  }
+  .table td:first-child, .table td:last-child { grid-column: 1 / -1; }
+}
